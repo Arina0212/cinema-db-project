@@ -4,6 +4,8 @@
       <env name="DB_URL" value="jdbc:postgresql://localhost:5432/cinema" />
       <env name="DB_USERNAME" value="cinema" />
       <env name="DB_PASSWORD" value="cinema" />
+      <env name="REDIS_HOST" value="localhost" />
+      <env name="REDIS_PORT" value="6379" />
     </envs>
     <option name="MAIN_CLASS_NAME" value="ru.urfu.cinema.CinemaApplication" />
     <module name="cinema" />

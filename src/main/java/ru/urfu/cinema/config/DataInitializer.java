@@ -62,11 +62,11 @@ public class DataInitializer implements CommandLineRunner {
         Visitor ivan = createVisitor("Иван Петров", "ivan.petrov@example.com", 40);
         Visitor maria = createVisitor("Мария Соколова", "maria.sokolova@example.com", 0);
 
-        ticketService.buy(new TicketRequest(arina.getId(), eveningInterstellar.getId(), 5));
-        ticketService.buy(new TicketRequest(ivan.getId(), eveningInterstellar.getId(), 6));
-        ticketService.buy(new TicketRequest(maria.getId(), eveningDune.getId(), 12));
-        ticketService.buy(new TicketRequest(arina.getId(), matineeOppenheimer.getId(), 3));
-        ticketService.buy(new TicketRequest(ivan.getId(), eveningBarbie.getId(), 8));
+        ticketService.buyForSeed(new TicketRequest(arina.getId(), eveningInterstellar.getId(), 5));
+        ticketService.buyForSeed(new TicketRequest(ivan.getId(), eveningInterstellar.getId(), 6));
+        ticketService.buyForSeed(new TicketRequest(maria.getId(), eveningDune.getId(), 12));
+        ticketService.buyForSeed(new TicketRequest(arina.getId(), matineeOppenheimer.getId(), 3));
+        ticketService.buyForSeed(new TicketRequest(ivan.getId(), eveningBarbie.getId(), 8));
 
         log.info("""
                 Демо-данные загружены: фильмов {}, сеансов {}, посетителей {}, билетов {}.

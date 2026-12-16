@@ -90,3 +90,35 @@ GET {{host}}/api/bonus-cards?minPoints=100
 
 ### 20. Нативный SQL: сумма баллов по всем картам
 GET {{host}}/api/bonus-cards/total-points
+
+### ДЗ 2: карточка фильма из кэша Redis (TTL 60 секунд)
+GET {{host}}/api/films/1
+
+### ДЗ 2: ещё раз — должно прийти из кэша без SELECT
+GET {{host}}/api/films/1
+
+### ДЗ 2: изменение фильма сбрасывает кэш (@CacheEvict)
+PUT {{host}}/api/films/1
+Content-Type: application/json
+
+{
+  "title": "Интерстеллар (4K)",
+  "genre": "фантастика",
+  "durationMinutes": 170
+}
+
+### ДЗ 2: рейтинг фильмов по выручке (Sorted Set, ZREVRANGE)
+GET {{host}}/api/films/top-revenue?limit=5
+
+### ДЗ 2: место фильма в рейтинге (ZREVRANK)
+GET {{host}}/api/films/1/rank
+
+### ДЗ 2: лимит билетов — 3 в минуту на посетителя, четвёртый вернёт 429
+POST {{host}}/api/tickets
+Content-Type: application/json
+
+{
+  "visitorId": 3,
+  "sessionId": 1,
+  "seatNumber": 20
+}

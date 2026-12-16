@@ -17,5 +17,17 @@ services:
       timeout: 5s
       retries: 10
 
+  redis:
+    image: redis:8.12
+    container_name: cinema-redis
+    ports:
+      # 6380 на хосте: локальный Redis на 6379 не мешает контейнеру
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
 volumes:
   cinema_pgdata:
